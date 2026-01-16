@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    @apply w-full h-full;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+}
+
+@layer components {
+  .workflow-node {
+    @apply bg-white border-2 border-gray-200 rounded-xl min-w-[180px] shadow-md transition-all duration-200;
+  }
+
+  .workflow-node:hover {
+    @apply shadow-lg;
+  }
+
+  .workflow-node.selected {
+    @apply border-primary-500 ring-4 ring-primary-500/20;
+  }
+
+  .node-handle {
+    @apply !w-3 !h-3 !border-2 !border-white;
+  }
+
+  .node-handle.source-handle {
+    @apply !bg-green-500;
+  }
+
+  .node-handle.target-handle {
+    @apply !bg-primary-500;
+  }
+}
